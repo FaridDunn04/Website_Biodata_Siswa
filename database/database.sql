@@ -1,0 +1,19 @@
+CREATE TABLE users(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE biodata(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nama VARCHAR(100) NOT NULL,
+    nis VARCHAR(30) NOT NULL,
+    kelas VARCHAR(20) NOT NULL,
+    jurusan VARCHAR(50) NOT NULL,
+    jenis_kelamin VARCHAR(20) NOT NULL,
+    alamat TEXT NOT NULL,
+    hobi VARCHAR(100) NOT NULL,
+    cita_cita VARCHAR(100) NOT NULL
+)
