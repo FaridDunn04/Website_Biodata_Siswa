@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Akun - SMKS Musda Perbaungan</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
     <div class="app-container">
@@ -32,7 +33,7 @@
                     <p>Sistem Informasi Biodata Siswa Terpadu</p>
                 </div>
 
-                <form action="proses_registrasi.php" method="POST" class="login-form">
+                <form action="./proses_registrasi.php" method="POST" class="login-form">
                     
                     <div class="input-group">
                         <label for="name">Nama Lengkap</label>
@@ -42,11 +43,21 @@
                     <div class="input-group">
                         <label for="username">Username</label>
                         <input type="text" id="username" name="username" placeholder="Buat username baru" required>
+                        <?php
+                            if (isset($_GET['error']) && $_GET['error'] == 'username') {
+                                echo "<small style='color:red'>Username sudah digunakan.</small>";
+                            }
+                        ?>
                     </div>
                     
                     <div class="input-group">
                         <label for="email">Email</label>
                         <input type="email" id="email" name="email" placeholder="Masukkan alamat email aktif" required>
+                        <?php
+                            if (isset($_GET['error']) && $_GET['error'] == 'email') {
+                                echo "<small style='color:red'>Email sudah digunakan.</small>";
+                            }
+                        ?>
                     </div>
 
                     <div class="input-group">
@@ -57,6 +68,11 @@
                     <div class="input-group">
                         <label for="confirm_password">Konfirmasi Password</label>
                         <input type="password" id="confirm_password" name="confirm_password" placeholder="Ketik ulang kata sandi" required>
+                        <?php
+                            if (isset($_GET['error']) && $_GET['error'] == 'password_mismatch') {
+                                echo "<small style='color:red'>Password dan konfirmasi password tidak cocok.</small>";
+                            }
+                        ?>
                     </div>
 
                     <div class="checkbox-group">
@@ -69,7 +85,7 @@
                     </button>
 
                     <div class="register-link">
-                        <p>Sudah punya akun? <a href="login.html">Masuk sekarang</a></p>
+                        <p>Sudah punya akun? <a href="login.php">Masuk sekarang</a></p>
                     </div>
                 
                 </form>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - SMKS Musda Perbaungan</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
     <div class="app-container">
@@ -31,10 +31,15 @@
                     <p>Sistem Informasi Biodata Siswa Terpadu</p>
                 </div>
 
-                <form action="proses_login.php" method="POST" class="login-form">
+                <form action="../proses_login.php" method="POST" class="login-form">
                     <div class="input-group">
-                        <label for="username">Username atau NIS</label>
+                        <label for="username">Username</label>
                         <input type="text" id="username" name="username" placeholder="Masukkan username atau NIS anda" required>
+                        <?php 
+                            if (isset($_GET['error']) && $_GET['error'] == 'user_not_found') {
+                                echo "<small style='color:red'>Username tidak ditemukan.</small>";
+                            }
+                        ?>
                     </div>
 
                     <div class="input-group">
@@ -43,6 +48,11 @@
                             <a href="#lupa" class="forgot-password">Lupa Password?</a>
                         </div>
                         <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required>
+                        <?php 
+                            if (isset($_GET['error']) && $_GET['error'] == 'invalid_password') {
+                                echo "<small style='color:red'>Kata sandi salah.</small>";
+                            }
+                        ?>
                     </div>
 
                     <div class="checkbox-group">
@@ -56,7 +66,7 @@
                     </button>
 
                     <div class="register-link">
-                        <p>Belum punya akun? <a href="register.html">Daftar Sekarang</a></p>
+                        <p>Belum punya akun? <a href="register.php">Daftar Sekarang</a></p>
                     </div>
                 </form>
             </div>

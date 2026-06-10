@@ -1,0 +1,890 @@
+/* ==========================================================================
+   1. RESET & VARIABLE WARNA (Sesuai Design System)
+   ========================================================================== */
+:root {
+    --primary-color: #1E3A8A;   /* Biru Utama */
+    --secondary-color: #DBEAFE; /* Biru Muda / Highlight */
+    --tertiary-color: #F8FAFC;  /* Abu Terang / Background Dashboard */
+    --neutral-dark: #64748B;    /* Abu-abu teks / ikon */
+    --text-main: #0F172A;       /* Hitam Pekat untuk teks utama */
+    --text-muted: #64748B;      /* Teks sekunder */
+    --white: #FFFFFF;
+    --danger: #DC2626;          /* Warna Logout */
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--tertiary-color);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Wrapper Utama agar konten tidak tertutup sidebar */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-left: 260px; /* Lebar yang sama dengan sidebar */
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. STYLING SIDEBAR
+   ========================================================================== */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #F0F4FA; /* Basis dasar background sidebar */
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    border-right: 1px solid #E2E8F0;
+}
+
+/* Membuat logo dan text berdampingan */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px 32px 12px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+/* Mengatur dimensi gambar logo agar proporsional */
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.brand-text h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+.brand-text p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.sidebar-menu {
+    flex: 1;
+    margin-top: 16px;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+}
+
+.sidebar-menu .nav-item {
+    margin-bottom: 12px;
+}
+
+.sidebar-menu .nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Mengatur ukuran ikon FontAwesome agar seragam */
+.sidebar-menu .nav-item a i {
+    width: 20px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Hover State */
+.sidebar-menu .nav-item a:hover {
+    background-color: rgba(30, 58, 138, 0.05);
+    color: var(--primary-color);
+}
+
+/* Active State (Berpindah via JavaScript atau Atribut Kelas PHP) */
+.sidebar-menu .nav-item.active a {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Footer Sidebar (Logout) */
+.sidebar-footer {
+    border-top: 1px solid #E2E8F0;
+    padding-top: 16px;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--danger);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.logout-btn i {
+    width: 20px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.logout-btn:hover {
+    background-color: #FEE2E2;
+}
+
+/* ==========================================================================
+   3. STYLING HEADER / NAVBAR ATAS
+   ========================================================================== */
+.navbar-top {
+    height: 70px;
+    background-color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+/* Sisi Kiri Navbar */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-wrapper {
+    background-color: var(--primary-color);
+    color: var(--white);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar-left .sub-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background-color: var(--secondary-color);
+    padding: 6px 12px;
+    border-radius: 7px;
+    text-transform: capitalize;
+    transition: all 0.3s ease;
+}
+
+/* Sisi Kanan Navbar */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-right: 40px;
+}
+
+.nav-icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--neutral-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.nav-icon-btn:hover {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   4. AREA KONTEN TENGAH (CONTENT BODY)
+   ========================================================================== */
+.content-body {
+    flex: 1;
+    padding: 32px;
+}
+
+/* ==========================================================================
+   5. STYLING MAIN FOOTER
+   ========================================================================== */
+.main-footer {
+    background-color: var(--white);
+    padding: 1rem 3rem; /* Diperkecil dari 2rem menjadi 1rem agar lebih tipis ke bawah */
+    border-top: 1px solid #E2E8F0;
+    margin-top: auto; /* Memaksa footer tetap berada di bagian paling bawah */
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Menjaga teks kiri dan menu kanan sejajar tegak lurus */
+    flex-wrap: wrap; /* Menjaga responsivitas di layar HP */
+    gap: 1rem;
+}
+
+.footer-brand p {
+    font-size: 0.8rem;
+    color: var(--neutral-dark);
+    /* padding-top: 1.5rem; <-- DIHAPUS karena ini yang membuat teks kiri melompat ke bawah & tidak sejajar */
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center; /* Memastikan link menu sejajar secara vertikal */
+}
+
+.footer-links a {
+    color: var(--neutral-dark);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s ease;
+    line-height: 1; /* Menyamakan tinggi baris teks agar presisi */
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   CLASS UTAMA: HEADER HALAMAN (Efisien & Reusable)
+   ========================================================================== */
+.form-header-text {
+    margin-bottom: 24px;
+}
+
+.form-header-text h1 {
+    font-size: 1.75rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.form-header-text p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.content-header h1 {
+    font-size: 1.75rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.content-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   STYLING FORM COMPONENTS (Sesuai Gambar UI Design)
+   ========================================================================== */
+
+/* Wrapper Utama Box Form */
+.form-container {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    border: 1px solid #E2E8F0;
+    max-width: 1000px; /* Batas lebar ideal agar tidak terlalu melar di layar lebar */
+    margin: 0 auto;    /* Menjaga form tetap presisi di tengah layar */
+}
+
+/* Section Grouping (Fieldset) */
+.form-section {
+    border: none;
+    margin-bottom: 28px;
+    padding: 0;
+}
+
+.form-section legend {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Grid System Input Berdampingan */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Elemen Pembungkus Label & Input */
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* Inputs, Select, dan Textarea Area */
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-family: var(--font-family);
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    color: var(--text-main);
+    background-color: #FFFFFF;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94A3B8;
+}
+
+/* State Aktif (Focus) Ketika Input Diklik */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+/* Radio Button Pilihan Jenis Kelamin */
+.radio-group {
+    display: flex;
+    gap: 24px;
+    margin-top: 4px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color); /* Menyesuaikan warna bawaan dengan biru sekolah */
+}
+
+/* Area Tombol Aksi di Bawah Form */
+.form-actions {
+    display: flex;
+    justify-content: flex-end; /* Memosisikan tombol di kanan bawah */
+    gap: 12px;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
+/* Tombol Reset Modifikasi */
+.btn-reset {
+    background-color: #DBEAFE;
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-reset:hover {
+    background-color: #BFDBFE;
+}
+
+/* Tombol Simpan Data Utama */
+.btn-submit {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #152E72;
+}
+
+/* Responsivitas Otomatis untuk Layar HP/Tablet */
+@media (max-width: 768px) {
+    .form-grid-2 {
+        grid-template-columns: 1fr; /* Grid otomatis turun ke bawah jika layar sempit */
+        gap: 0;
+    }
+}
+
+/* ==========================================================================
+   STYLING DATA BIODATA COMPONENTS (Tabel & Grid Statistik)
+   ========================================================================== */
+
+/* Komponen Pembungkus Sisi Kanan Header */
+.content-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Kotak Pencarian (Search Bar) */
+.search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    color: #94A3B8;
+    font-size: 0.95rem;
+}
+
+.search-form input {
+    padding: 10px 16px 10px 40px;
+    font-size: 0.9rem;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    width: 240px;
+    outline: none;
+    font-family: var(--font-family);
+    transition: all 0.2s ease;
+}
+
+.search-form input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+/* Tombol Tambah Data (+ Tambah Data) */
+.btn-add-data {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-add-data:hover {
+    background-color: #152E72;
+}
+
+/* Card Wrapper Tabel */
+.table-card-container {
+    background-color: var(--white);
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+
+.table-responsive {
+    overflow-x: auto; /* Membantu scroll horizontal jika kolom tabel terlalu padat */
+}
+
+/* Styling Elemen Tabel Utama */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.styled-table th {
+    background-color: #EBF2FA; /* Warna soft-blue header tabel sesuai gambar */
+    color: #475569;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-bottom: 1px solid #E2E8F0;
+    white-space: nowrap;
+}
+
+.styled-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #F1F5F9;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.styled-table tbody tr:hover {
+    background-color: #F8FAFC; /* Efek hover baris data */
+}
+
+/* Utilitas Teks Tebal Biru untuk Nama */
+.text-primary-bold {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+/* Tombol Edit/Aksi di dalam tabel */
+.btn-edit-table {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    background-color: #F1F5F9;
+    color: var(--primary-color);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-edit-table:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Tombol Delete/Hapus di dalam tabel */
+.btn-delete-table {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    background-color: #FEE2E2; 
+    color: #EF4444; 
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-delete-table:hover {
+    background-color: #EF4444; 
+    color: #FFFFFF; 
+}
+
+/* Row Pagination di Bawah Tabel */
+.pagination-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-top: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+}
+
+.pagination-info {
+    font-size: 0.85rem;
+    color: #64748B;
+}
+
+.pagination-info span {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.page-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #64748B;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.page-btn:hover:not(.disabled):not(.active) {
+    background-color: #F1F5F9;
+    color: var(--text-main);
+}
+
+.page-btn.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.page-btn.disabled {
+    color: #CBD5E1;
+    cursor: not-allowed;
+}
+
+.page-dots {
+    color: #94A3B8;
+    padding: 0 4px;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   STYLING CARD STATISTIK GRID
+   ========================================================================== */
+.stats-grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Membagi rata 4 kolom di bawah tabel */
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Khusus Card 1: Varian Dark Blue */
+.card-primary-dark {
+    background-color: #1E3A8A;
+    color: var(--white);
+    border: none;
+}
+
+.card-primary-dark .stat-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.card-primary-dark .stat-icon-wrapper {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+}
+
+/* Komponen Internal Card */
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.stat-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    background-color: #F1F5F9;
+    color: #475569;
+}
+
+.badge-growth {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #22C55E;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.stat-content .stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.stat-content h3 {
+    font-size: 1.85rem;
+    font-weight: 700;
+}
+
+/* Pewarnaan Ikon Varian Laki-laki & Perempuan */
+.bg-light-blue { background-color: #E0F2FE; }
+.text-blue { color: #0284C7; }
+.bg-light-pink { background-color: #FCE7F3; }
+.text-pink { color: #DB2777; }
+
+/* Khusus Card 4: Varian Quote Motivasi */
+.card-quote-bg {
+    background-color: #EBF2FA;
+    border: none;
+    justify-content: center;
+    padding-right: 40px;
+}
+
+.quote-content .quote-text {
+    font-size: 0.85rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--primary-color);
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.quote-content .quote-author {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.5px;
+}
+
+.quote-watermark-icon {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    font-size: 5rem;
+    color: rgba(30, 58, 138, 0.04);
+    transform: rotate(-15deg);
+}
+
+/* RESPONSIVE LAYOUT UNTUK TABLET & HP */
+@media (max-width: 1200px) {
+    .stats-grid-container {
+        grid-template-columns: repeat(2, 1fr); /* Berubah jadi 2 kolom di layar medium */
+    }
+}
+
+@media (max-width: 768px) {
+    .content-header-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-form input {
+        width: 100%;
+    }
+    .stats-grid-container {
+        grid-template-columns: 1fr; /* Menjadi 1 kolom penuh di layar HP */
+    }
+}
+
+/* Container Utama untuk membungkus 3 Kolom */
+.gallery-grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Otomatis membagi menjadi 3 kolom sejajar */
+    gap: 24px; /* Jarak antar kartu */
+    margin-top: 24px;
+    margin-bottom: 40px;
+}
+
+/* Mengatur bentuk box kartu komponen */
+.gallery-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px; /* Sudut membulat halus sesuai gambar */
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efek interaktif sedikit mengangkat kartu saat diarahkan mouse */
+.gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+/* Wrapper pembungkus foto agar ukurannya konsisten dan seragam */
+.gallery-image-wrapper {
+    width: 100%;
+    height: 200px; /* Batas tinggi foto */
+    overflow: hidden;
+    background-color: #F1F5F9;
+}
+
+.gallery-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Menjaga rasio foto agar tidak gepeng/pecah */
+    display: block;
+}
+
+/* Area teks di bawah gambar */
+.gallery-content {
+    padding: 20px;
+}
+
+.gallery-content h3 {
+    font-size: 1.15rem;
+    color: #0F172A; /* Warna teks judul gelap solid */
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.gallery-content p {
+    font-size: 0.9rem;
+    color: #64748B; /* Warna teks deskripsi abu-abu lembut */
+    line-height: 1.5;
+}
+
+/* RESPONSIVE BREAKPOINT: Otomatis berubah menjadi 2 kolom atau 1 kolom di layar HP/Tablet */
+@media (max-width: 1024px) {
+    .gallery-grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .gallery-grid-container {
+        grid-template-columns: 1fr;
+    }
+}

@@ -6,6 +6,7 @@
     --neutral: #64748B;
     --white: #FFFFFF;
     --border: #E2E8F0;
+    
 }
 
 /* --- RESET DASAR --- */
@@ -102,7 +103,7 @@ body {
     font-size: 0.875rem;
 }
 
-/* Form Styling */
+
 .login-form {
     display: flex;
     flex-direction: column;
@@ -154,7 +155,7 @@ input[type="password"]:focus {
     border-color: var(--primary);
 }
 
-/* Checkbox */
+
 .checkbox-group {
     display: flex;
     align-items: center;
@@ -167,7 +168,7 @@ input[type="password"]:focus {
     cursor: pointer;
 }
 
-/* Tombol Masuk */
+
 .btn-submit {
     background-color: var(--primary);
     color: var(--white);
@@ -189,7 +190,6 @@ input[type="password"]:focus {
     background-color: #172b66; /* Warna biru sedikit lebih gelap untuk efek hover */
 }
 
-/* Link Daftar */
 .register-link {
     text-align: center;
     margin-top: 1rem;
@@ -204,7 +204,7 @@ input[type="password"]:focus {
     text-decoration: none;
 }
 
-/* --- FOOTER (BAWAH) --- */
+
 .footer {
     background-color: var(--tertiary);
     padding: 2rem 3rem;
