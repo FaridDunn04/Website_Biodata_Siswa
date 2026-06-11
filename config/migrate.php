@@ -21,18 +21,15 @@ if ($conn->query($sqlCreateDB) === TRUE) {
     die("Error membuat database: " . $conn->error);
 }
 
-// 3. Pilih database tersebut untuk diisi tabel
 $conn->select_db($database);
 
-// 4. Baca isi file database.sql
 $sqlFile = 'database/database.sql';
 
 if (file_exists($sqlFile)) {
     $query = file_get_contents($sqlFile);
 
-    // 5. Eksekusi banyak query sekaligus menggunakan multi_query
+
     if ($conn->multi_query($query)) {
-        // Proses setiap hasil query agar tidak terjadi sinkronisasi error
         do {
             if ($result = $conn->store_result()) {
                 $result->free();

@@ -33,7 +33,7 @@
                     <p>Sistem Informasi Biodata Siswa Terpadu</p>
                 </div>
 
-                <form action="./proses_registrasi.php" method="POST" class="login-form">
+                <form action="../proses_registrasi.php" method="POST" class="login-form">
                     
                     <div class="input-group">
                         <label for="name">Nama Lengkap</label>

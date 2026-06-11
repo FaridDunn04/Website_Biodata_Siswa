@@ -53,17 +53,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     }
 
-    // Hash password sebelum disimpan
     $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-    // Query untuk menambahkan user baru
     $sql = "INSERT INTO users (nama_lengkap, username, email, password) VALUES ('$name', '$username', '$email', '$hashed_password')";
     
 
-    //kalau registrasi berhasil langsung ke halaman login
-    // 
     if ($conn->query($sql) === TRUE) {
-        header("Location: ./login.php");
+        header("Location: pages/login.php");
         exit;
     } else {
         echo "Error: " . $sql . "<br>" . $conn->error;

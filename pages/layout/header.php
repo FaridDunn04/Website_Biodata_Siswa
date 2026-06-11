@@ -25,7 +25,7 @@ if (!isset($_SESSION['status']) || $_SESSION['status'] != "login") {
     
     <aside class="sidebar">
         <div class="sidebar-brand">
-            <img src="../assets/images/logo.png" alt="Logo SMKS Musda" class="brand-logo">
+            <img src="../assets/images/musda.png" alt="Logo SMKS Musda" class="brand-logo">
             <div class="brand-text">
                 <h2>SMKS Musda</h2>
                 <p>Sistem Informasi Siswa</p>
