@@ -14,7 +14,7 @@ include 'layout/header.php';
     
     <div class="gallery-card">
         <div class="gallery-image-wrapper">
-            <img src="../assets/images/logo.png" alt="Laboratorium Komputer">
+            <img src="../assets/images/assmen.jpg" alt="Laboratorium Komputer">
         </div>
         <div class="gallery-content">
             <h3>Laboratorium Komputer</h3>
@@ -24,7 +24,7 @@ include 'layout/header.php';
 
     <div class="gallery-card">
         <div class="gallery-image-wrapper">
-            <img src="../assets/images/logo.png" alt="Bengkel Teknik">
+            <img src="../assets/images/guru.jpg" alt="Bengkel Teknik">
         </div>
         <div class="gallery-content">
             <h3>Bengkel Teknik</h3>
@@ -34,7 +34,7 @@ include 'layout/header.php';
 
     <div class="gallery-card">
         <div class="gallery-image-wrapper">
-            <img src="../assets/images/logo.png" alt="Seminar Industri">
+            <img src="../assets/images/klulusan.jpg" alt="Seminar Industri">
         </div>
         <div class="gallery-content">
             <h3>Seminar Industri</h3>
@@ -44,7 +44,7 @@ include 'layout/header.php';
 
     <div class="gallery-card">
         <div class="gallery-image-wrapper">
-            <img src="../assets/images/logo.png" alt="Gedung Utama">
+            <img src="../assets/images/kartini.jpg" alt="Gedung Utama">
         </div>
         <div class="gallery-content">
             <h3>Gedung Utama</h3>
@@ -54,7 +54,7 @@ include 'layout/header.php';
 
     <div class="gallery-card">
         <div class="gallery-image-wrapper">
-            <img src="../assets/images/logo.png" alt="Perpustakaan Digital">
+            <img src="../assets/images/pramuka.jpg" alt="Perpustakaan Digital">
         </div>
         <div class="gallery-content">
             <h3>Perpustakaan Digital</h3>
@@ -64,7 +64,7 @@ include 'layout/header.php';
 
     <div class="gallery-card">
         <div class="gallery-image-wrapper">
-            <img src="../assets/images/logo.png" alt="Fasilitas Olahraga">
+            <img src="../assets/images/seminar.jpg" alt="Fasilitas Olahraga">
         </div>
         <div class="gallery-content">
             <h3>Fasilitas Olahraga</h3>

@@ -25,7 +25,7 @@ if ($conn->query($sqlCreateDB) === TRUE) {
 $conn->select_db($database);
 
 // 4. Baca isi file database.sql
-$sqlFile = '../database/database.sql';
+$sqlFile = 'database/database.sql';
 
 if (file_exists($sqlFile)) {
     $query = file_get_contents($sqlFile);
